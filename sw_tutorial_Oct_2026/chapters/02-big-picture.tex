@@ -131,13 +131,15 @@ parallel where the data allow.
 
 \paragraph{Plugins.} Each plugin is a shared library found on
 \texttt{PHLEX\_PLUGIN\_PATH}, referred to in a workflow by its \texttt{cpp}
-name. There are four kinds you will meet:
+name. There are five kinds you will meet:
 
 \begin{description}[leftmargin=2.2cm, style=sameline]
   \item[driver]   says which data cells exist: for example ``a job with 100
                   events'' (\texttt{generate\_layers}).
+  \item[resource] is built once, before the job starts, and handed to the
+                  algorithms that ask for it: the geometry and the field.
   \item[source / provider] puts products into a cell: generated or read
-                  particles per event, the geometry and field once per job.
+                  particles per event.
   \item[transform] turns products into new products, such as particles into
                   hits (Geant4) or hits into digitised hits.
   \item[observer] consumes products without producing any: output writers and
@@ -146,7 +148,7 @@ name. There are four kinds you will meet:
 
 \paragraph{Layers.} Cells are organised in layers: a \texttt{job} contains
 \texttt{event}s in \pkg{aegir}, and \texttt{spill}s in \pkg{Shannon}. A product
-lives in one layer; the geometry is a job-level product shared by every event.
+lives in one layer.
 
 \paragraph{Stages.} Every job names its processing stage
 (\texttt{simulation}, \texttt{digitisation}), and the products it creates are

@@ -25,8 +25,8 @@ the result. A simulation job is a graph of four kinds of node:
   \node[box] (src) at (0,0) {source\\\scriptsize\texttt{fixed\_target\_source}};
   \node[box] (g4) at (5.2,0) {transform\\\scriptsize\texttt{geant4\_module}};
   \node[box] (out) at (10.4,0) {observer\\\scriptsize\texttt{sim\_output\_module}};
-  \node[job] (geo) at (2.1,2.4) {job provider\\\scriptsize\texttt{geometry\_geomodel\_provider}};
-  \node[job] (fld) at (8.4,2.4) {job provider\\\scriptsize\texttt{field\_null\_provider}};
+  \node[job] (geo) at (2.1,2.4) {resource\\\scriptsize\texttt{geometry\_geomodel\_provider}};
+  \node[job] (fld) at (8.4,2.4) {resource\\\scriptsize\texttt{field\_null\_provider}};
   \draw[flow] (src) -- node[above,font=\scriptsize]{particles} (g4);
   \draw[flow] (g4) -- node[above,font=\scriptsize]{sim\_result} (out);
   \draw[uses] (geo.south) -- ([xshift=-7mm]g4.north);
@@ -36,8 +36,8 @@ the result. A simulation job is a graph of four kinds of node:
 \end{tikzpicture}
 \end{center}
 
-Sources work per event; the geometry and the field are providers at the job
-level, built once and shared by all events. The plugins available are:
+Sources work per event; the geometry and the field are resources, built once
+before the job starts and shared by all events. The plugins available are:
 
 \begin{center}
 \small
@@ -50,11 +50,11 @@ Plugin & Kind & Purpose \\
 \texttt{fixed\_target\_source}       & source   & \textbf{Pythia\,8 on tungsten, with the interaction point sampled in the target (stage 1)} \\
 \texttt{genie\_reader\_source}       & source   & pre-generated GENIE neutrino interactions \\
 \texttt{file\_source}                & source   & \textbf{particles read from a data-model file (stage 2)} \\
-\texttt{geometry\_builtin\_provider} & provider & a test geometry (tungsten block and silicon planes) \\
-\texttt{geometry\_gdml\_provider}    & provider & geometry from a GDML file \\
-\texttt{geometry\_geomodel\_provider}& provider & \textbf{the SHiP geometry via the geometry service} \\
-\texttt{field\_null\_provider}       & provider & no field \\
-\texttt{field\_map\_provider}        & provider & field maps via the field service \\
+\texttt{geometry\_builtin\_provider} & resource & a test geometry (tungsten block and silicon planes) \\
+\texttt{geometry\_gdml\_provider}    & resource & geometry from a GDML file \\
+\texttt{geometry\_geomodel\_provider}& resource & \textbf{the SHiP geometry via the geometry service} \\
+\texttt{field\_null\_provider}       & resource & no field \\
+\texttt{field\_map\_provider}        & resource & field maps via the field service \\
 \texttt{geant4\_module}              & transform& Geant4 transport, multi-threaded \\
 \texttt{sim\_output\_module}         & observer & RNTuple output and validation histograms \\
 \bottomrule
@@ -118,7 +118,7 @@ It is the job of \pkg{aegir}'s \file{workflows/fixed\_target\_production.jsonnet
 with every building block written out, so that you can read the whole job in
 one place:
 
-\codefile[linerange={20-111},basicstyle=\ttfamily\footnotesize]{jsonnet}{code/workflows/ft_production.jsonnet}
+\codefile[linerange={20-113},basicstyle=\ttfamily\footnotesize]{jsonnet}{code/workflows/ft_production.jsonnet}
 
 \begin{exercise}{Read before you run}
 From the workflow alone: which detector volumes are sensitive in this stage?

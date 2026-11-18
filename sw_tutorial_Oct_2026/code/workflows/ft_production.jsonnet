@@ -28,6 +28,20 @@ function(events, seed=42, ecut=0.5, output='ft_production') {
     layers: { event: { total: events } },
   },
 
+  resources: {
+    // The SHiP geometry. No detector is sensitive in this stage: only the
+    // scoring plane below records anything.
+    geometry: {
+      cpp: 'geometry_geomodel_provider',
+      db_file: 'ship_geometry.db',
+      sensitive_volumes: [],
+    },
+
+    // No magnetic field: as in FairShip's default, the absorber is not
+    // magnetised.
+    field: { cpp: 'field_null_provider' },
+  },
+
   sources: {
     // Pythia 8 p-p and p-n collisions in the proportions of tungsten
     // (Z = 74, A = 184), with the interaction point sampled along the target
@@ -46,18 +60,6 @@ function(events, seed=42, ecut=0.5, output='ft_production') {
       record: 'final_state',
       seed: seed,
     },
-
-    // The SHiP geometry. No detector is sensitive in this stage: only the
-    // scoring plane below records anything.
-    geometry: {
-      cpp: 'geometry_geomodel_provider',
-      db_file: 'ship_geometry.db',
-      sensitive_volumes: [],
-    },
-
-    // No magnetic field: as in FairShip's default, the absorber is not
-    // magnetised.
-    field: { cpp: 'field_null_provider' },
   },
 
   modules: {

@@ -75,10 +75,10 @@ multi-threading model requires.
 Open \file{aegir/src/geometry\_geomodel\_provider.cpp}. Without running
 anything, answer:
 \begin{enumerate}
-  \item Which two configuration keys does the provider read?
+  \item Which two configuration keys does the plugin read?
   \item The workflow gives \texttt{db\_file: 'ship\_geometry.db'}. Where is
         the file looked for, and in which order?
-  \item At which Phlex layer is the geometry published, and why does that
+  \item How does the plugin hand the geometry to Phlex, and why does that
         make sense?
 \end{enumerate}
 \end{exercise}
@@ -88,10 +88,11 @@ anything, answer:
   \item \texttt{db\_file} and \texttt{sensitive\_volumes}.
   \item First the path as given (so relative to the directory \cmd{phlex} runs
         in); if it does not exist, its bare file name in
-        \file{\$SHIPGEOMETRY\_ROOT/share/geometry/}. Otherwise the provider
+        \file{\$SHIPGEOMETRY\_ROOT/share/geometry/}. Otherwise the plugin
         throws ``Cannot locate geometry DB''.
-  \item At the \texttt{job} layer: the detector does not change from event to
-        event, so it is built once and shared by all events and threads.
+  \item As a resource (\texttt{PHLEX\_REGISTER\_RESOURCES}): the detector
+        does not change from event to event, so it is built once, before the
+        job starts, and shared by all events and threads.
 \end{enumerate}
 \end{solution}
 
