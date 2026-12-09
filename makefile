@@ -1,5 +1,5 @@
-SLIDES := $(patsubst %.md,%.slides.pdf,$(wildcard *.md))
-HANDOUT := $(patsubst %.md,%.handout.pdf,$(wildcard *.md))
+SLIDES := $(patsubst %.md,%.slides.pdf,$(filter-out README.md,$(wildcard *.md)))
+HANDOUT := $(patsubst %.md,%.handout.pdf,$(filter-out README.md,$(wildcard *.md)))
 
 all : $(SLIDES) # $(HANDOUT)
 
