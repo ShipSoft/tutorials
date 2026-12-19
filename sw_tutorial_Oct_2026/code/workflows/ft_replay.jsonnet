@@ -34,20 +34,7 @@ function(infile, events, skip=0, seed=42, ecut=0.5, field=true,
     layers: { event: { total: events } },
   },
 
-  sources: {
-    // The particles stage 1 recorded at the plane: status 1 for the tracks as
-    // they entered it, other statuses for their ancestry, which Geant4 does
-    // not track. The event header is passed on, with original_event_id set
-    // to the stage-1 event number.
-    input: {
-      cpp: 'file_source',
-      stage: stage,  // sources need their own copy of the stage name
-      input_file: infile,
-      ntuple: 'events',
-      product: 'plane_particles',
-      skip: skip,
-    },
-
+  resources: {
     // The SHiP geometry, read through the geometry service, without the
     // stage-1 plane (it would stop every track at once). A logical volume is
     // sensitive if its name *contains* one of the patterns; `detector` gives
@@ -103,6 +90,21 @@ function(infile, events, skip=0, seed=42, ecut=0.5, field=true,
         },
       ],
     } else { cpp: 'field_null_provider' },
+  },
+
+  sources: {
+    // The particles stage 1 recorded at the plane: status 1 for the tracks as
+    // they entered it, other statuses for their ancestry, which Geant4 does
+    // not track. The event header is passed on, with original_event_id set
+    // to the stage-1 event number.
+    input: {
+      cpp: 'file_source',
+      stage: stage,  // sources need their own copy of the stage name
+      input_file: infile,
+      ntuple: 'events',
+      product: 'plane_particles',
+      skip: skip,
+    },
   },
 
   modules: {

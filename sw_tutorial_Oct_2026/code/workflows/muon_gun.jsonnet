@@ -36,21 +36,7 @@ function(events=100, pdg=13, p_min=10.0, p_max=100.0, max_theta=0.02,
     layers: { event: { total: events } },
   },
 
-  sources: {
-    // One muon per event, from (0, 0, vertex_z), with |p| flat in
-    // [p_min, p_max], the polar angle flat in [0, max_theta] and the azimuth
-    // flat in [0, 2 pi).
-    gun: {
-      cpp: 'particle_gun_source',
-      stage: stage,  // sources need their own copy of the stage name
-      pdg: pdg,
-      p_min: p_min,  // GeV/c
-      p_max: p_max,  // GeV/c
-      max_theta: max_theta,  // rad
-      vertex_z: vertex_z,  // mm
-      seed: seed,
-    },
-
+  resources: {
     // The SHiP geometry, read through the geometry service. A logical volume
     // is sensitive if its name *contains* one of the patterns; `detector`
     // gives the SimHit::detector_id that Shannon uses to choose the
@@ -106,6 +92,22 @@ function(events=100, pdg=13, p_min=10.0, p_max=100.0, max_theta=0.02,
         },
       ],
     } else { cpp: 'field_null_provider' },
+  },
+
+  sources: {
+    // One muon per event, from (0, 0, vertex_z), with |p| flat in
+    // [p_min, p_max], the polar angle flat in [0, max_theta] and the azimuth
+    // flat in [0, 2 pi).
+    gun: {
+      cpp: 'particle_gun_source',
+      stage: stage,  // sources need their own copy of the stage name
+      pdg: pdg,
+      p_min: p_min,  // GeV/c
+      p_max: p_max,  // GeV/c
+      max_theta: max_theta,  // rad
+      vertex_z: vertex_z,  // mm
+      seed: seed,
+    },
   },
 
   modules: {
